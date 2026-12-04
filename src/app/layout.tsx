@@ -7,12 +7,14 @@ export const metadata: Metadata = {
   title: "Merek Network",
   description: "Layanan merek dagang Indonesia",
   icons: {
+    // Logo Hakio yang sama dengan landing page (src/lib/landing.ts); dibangkitkan scripts/buat-favicon.mjs.
     icon: [
-      { url: "/favicon.png", type: "image/png", sizes: "32x32" },
-      { url: "/hakio-mark.png", type: "image/png", sizes: "128x128" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/hakio-icon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/hakio-icon-192.png", type: "image/png", sizes: "192x192" },
     ],
-    apple: [{ url: "/hakio-mark.png", sizes: "128x128" }],
-    shortcut: "/favicon.png",
+    apple: [{ url: "/hakio-apple-180.png", sizes: "180x180" }],
+    shortcut: "/favicon.ico",
   },
 };
 

@@ -29,7 +29,16 @@ export function suntikLanding(html: string, slug: string, host: string): string 
   // Teks <title>/<meta description> sudah ada di HTML sumber (tanpa entitas ganda), jadi dipakai ulang untuk og:*.
   const judul = ambil(html, /<title>([^<]*)<\/title>/i);
   const deskripsi = ambil(html, /<meta name="description" content="([^"]*)"/i);
+  // HTML sumber tidak punya <link rel="icon"> dan layout.tsx tidak berlaku di sini, jadi tanpa ini tab peramban kosong.
+  // Berkas dibangkitkan scripts/buat-favicon.mjs dari logo di halaman; /favicon.ico juga dipakai peramban/Google tanpa diminta.
+  const ikon = [
+    `<link rel="icon" href="/favicon.ico" sizes="any">`,
+    `<link rel="icon" type="image/png" sizes="48x48" href="/hakio-icon-48.png">`,
+    `<link rel="icon" type="image/png" sizes="192x192" href="/hakio-icon-192.png">`,
+    `<link rel="apple-touch-icon" sizes="180x180" href="/hakio-apple-180.png">`,
+  ].join("");
   const head = [
+    ikon,
     `<link rel="canonical" href="${asal}/">`,
     `<meta name="theme-color" content="#08184A">`,
     `<meta property="og:type" content="website">`,
