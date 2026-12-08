@@ -1,9 +1,10 @@
 // Landing page layanan Hakio yang disajikan di `/` tiap domain (lihat landing-peta.json dan src/middleware.ts).
 // HTML-nya statis dan mandiri (src/content/lp/*.ts, dibangkitkan scripts/susun-landing.mjs); di sini hanya ditambahkan
-// hal yang bergantung pada domain: canonical, Open Graph, dan tag pelacakan brand.
+// hal yang bergantung pada domain: canonical, Open Graph, dan tag pelacakan brand, plus badge PSE di footer (src/lib/pse.ts).
 import { getBrandByHost, type Brand } from "./brands";
 import { bodyAnalitik, headAnalitik } from "./analitik";
 import { domainKanonik } from "./landing-peta";
+import { PENANDA_ALT_KOMDIGI, PSE_BADGE_HTML_LANDING, PSE_CSS_LANDING } from "./pse";
 
 const MUAT: Record<string, () => Promise<{ default: string }>> = {
   "analisa-potensi-lolos": () => import("@/content/lp/analisa-potensi-lolos"),
@@ -19,11 +20,32 @@ export async function ambilHtmlLanding(slug: string): Promise<string | null> {
   return muat ? (await muat()).default : null;
 }
 
+// Gambar PSE statis (tak bisa diklik) di kolom merek footer HTML sumber diganti badge PSE yang bisa diklik di baris sendiri,
+// tepat di atas baris copyright. Hanya bila bentuk footer persis seperti yang dikenal (tepat satu gambar lama dan satu baris
+// copyright); bila sumbernya berubah, halaman disajikan apa adanya daripada badge ganda atau salah tempat.
+const RE_PSE_LAMA = /<img class="pse"[^>]*>/g;
+const PENANDA_COPY = '<div class="copy">';
+
+function pasangBadgePse(html: string, slug: string): { html: string; terpasang: boolean } {
+  if ((html.match(RE_PSE_LAMA) ?? []).length !== 1 || html.split(PENANDA_COPY).length !== 2) {
+    console.warn(`[landing] badge PSE tidak dipasang di ${slug}: bentuk footer HTML sumber berubah`);
+    return { html, terpasang: false };
+  }
+  // Alt gambar lama dipindah apa adanya ke logo Komdigi badge baru (teks alt yang terindeks tidak boleh berubah).
+  const altLama = /\salt="([^"]*)"/.exec(html.match(RE_PSE_LAMA)?.[0] ?? "")?.[1] ?? "";
+  const badge = PSE_BADGE_HTML_LANDING.replace(PENANDA_ALT_KOMDIGI, () => altLama);
+  return {
+    html: html.replace(RE_PSE_LAMA, "").replace(PENANDA_COPY, () => badge + PENANDA_COPY),
+    terpasang: true,
+  };
+}
+
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const ambil = (html: string, re: RegExp) => (html.match(re)?.[1] ?? "").trim();
 
 export function suntikLanding(html: string, slug: string, host: string): string {
   const brand: Brand = getBrandByHost(host);
+  const badge = pasangBadgePse(html, slug);
   const domain = domainKanonik(host);
   const asal = `https://${domain}`;
   // Teks <title>/<meta description> sudah ada di HTML sumber (tanpa entitas ganda), jadi dipakai ulang untuk og:*.
@@ -49,7 +71,10 @@ export function suntikLanding(html: string, slug: string, host: string): string 
     `<meta property="og:url" content="${esc(asal)}/">`,
     `<meta property="og:image" content="${esc(asal)}/lp-img/${slug}.jpg">`,
     `<meta name="twitter:card" content="summary_large_image">`,
+    badge.terpasang ? `<style>${PSE_CSS_LANDING}</style>` : "",
     headAnalitik(brand),
   ].join("");
-  return html.replace("</head>", `${head}</head>`).replace("<body>", `<body>${bodyAnalitik(brand)}`);
+  return badge.html
+    .replace("</head>", `${head}</head>`)
+    .replace("<body>", `<body>${bodyAnalitik(brand)}`);
 }
