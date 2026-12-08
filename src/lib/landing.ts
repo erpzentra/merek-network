@@ -4,7 +4,7 @@
 import { getBrandByHost, type Brand } from "./brands";
 import { bodyAnalitik, headAnalitik } from "./analitik";
 import { domainKanonik } from "./landing-peta";
-import { PSE_BADGE_HTML_LANDING, PSE_CSS_LANDING } from "./pse";
+import { PENANDA_ALT_KOMDIGI, PSE_BADGE_HTML_LANDING, PSE_CSS_LANDING } from "./pse";
 
 const MUAT: Record<string, () => Promise<{ default: string }>> = {
   "analisa-potensi-lolos": () => import("@/content/lp/analisa-potensi-lolos"),
@@ -31,8 +31,11 @@ function pasangBadgePse(html: string, slug: string): { html: string; terpasang: 
     console.warn(`[landing] badge PSE tidak dipasang di ${slug}: bentuk footer HTML sumber berubah`);
     return { html, terpasang: false };
   }
+  // Alt gambar lama dipindah apa adanya ke logo Komdigi badge baru (teks alt yang terindeks tidak boleh berubah).
+  const altLama = /\salt="([^"]*)"/.exec(html.match(RE_PSE_LAMA)?.[0] ?? "")?.[1] ?? "";
+  const badge = PSE_BADGE_HTML_LANDING.replace(PENANDA_ALT_KOMDIGI, () => altLama);
   return {
-    html: html.replace(RE_PSE_LAMA, "").replace(PENANDA_COPY, () => PSE_BADGE_HTML_LANDING + PENANDA_COPY),
+    html: html.replace(RE_PSE_LAMA, "").replace(PENANDA_COPY, () => badge + PENANDA_COPY),
     terpasang: true,
   };
 }

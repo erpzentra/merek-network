@@ -46,6 +46,12 @@ export const PSE_CSS_LANDING =
   "@media(max-width:560px){.pse-toast{bottom:88px}}";
 
 /**
+ * Tempat alt logo Komdigi di `PSE_BADGE_HTML_LANDING`. landing.ts menggantinya dengan alt gambar PSE lama di HTML sumber
+ * (sudah ter-escape di sana), supaya teks alt yang sudah terindeks mesin pencari tidak berubah karena penggantian badge.
+ */
+export const PENANDA_ALT_KOMDIGI = "__ALT_PSE_LAMA__";
+
+/**
  * Baris badge (label + nama PT di kiri, kotak logo di kanan; turun ke bawah bila tidak muat) yang disisipkan tepat di
  * atas baris copyright footer. Halaman itu tidak memakai React, jadi salin kata kunci + toast lewat skrip kecil; teks
  * toast diisi lewat textContent, bukan innerHTML. Klik tanpa preventDefault: tautan tetap terbuka walau clipboard ditolak,
@@ -53,7 +59,7 @@ export const PSE_CSS_LANDING =
  */
 export const PSE_BADGE_HTML_LANDING = `<div class="pse-baris"><div class="pse-badge">
 <div><div class="pse-label">Terdaftar PSE</div><div class="pse-pt">${attr(PSE_REGISTRATION.company)}</div></div>
-<a class="pse-tautan" href="${attr(PSE_REGISTRATION.searchUrl)}" target="_blank" rel="noopener noreferrer" data-pse-kata-kunci="${attr(PSE_REGISTRATION.searchKeyword)}" aria-label="${attr(PSE_ARIA_LABEL)}"><img src="/logos/logo-komdigi.png" alt="" width="52" height="36" loading="lazy" decoding="async" style="height:36px"><span class="pse-pemisah" aria-hidden="true"></span><img src="/logos/logo-pse-small.png" alt="" width="102" height="28" loading="lazy" decoding="async" style="height:28px"></a>
+<a class="pse-tautan" href="${attr(PSE_REGISTRATION.searchUrl)}" target="_blank" rel="noopener noreferrer" data-pse-kata-kunci="${attr(PSE_REGISTRATION.searchKeyword)}" aria-label="${attr(PSE_ARIA_LABEL)}"><img src="/logos/logo-komdigi.png" alt="${PENANDA_ALT_KOMDIGI}" width="52" height="36" loading="lazy" decoding="async" style="height:36px"><span class="pse-pemisah" aria-hidden="true"></span><img src="/logos/logo-pse-small.png" alt="" width="102" height="28" loading="lazy" decoding="async" style="height:28px"></a>
 </div></div>
 <div class="pse-toast" id="pse-toast" role="status" aria-live="polite"></div>
 <script>(function(){var a=document.querySelector("a[data-pse-kata-kunci]"),t=document.getElementById("pse-toast"),h;if(!a||!t)return;a.addEventListener("click",function(){if(!navigator.clipboard)return;navigator.clipboard.writeText(a.getAttribute("data-pse-kata-kunci")).then(function(){var k=document.createElement("div"),j=document.createElement("div"),d=document.createElement("div");k.className="pse-toast-kartu";j.className="pse-toast-judul";d.className="pse-toast-ket";j.textContent=${js(PSE_TOAST_JUDUL)};d.textContent=${js(PSE_TOAST_KETERANGAN)};k.appendChild(j);k.appendChild(d);t.replaceChildren(k);clearTimeout(h);h=setTimeout(function(){t.replaceChildren()},5000)},function(){})})})();</script>
