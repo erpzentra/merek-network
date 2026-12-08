@@ -21,6 +21,8 @@ export const PSE_TOAST_JUDUL = `Kata kunci "${PSE_REGISTRATION.searchKeyword}" d
 export const PSE_TOAST_KETERANGAN = "Tempel di kolom pencarian PSE Komdigi, lalu tekan Enter.";
 
 const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+// Teks di dalam <script>: JSON valid sekaligus tidak bisa menutup tag skrip.
+const js = (s: string) => JSON.stringify(s).replace(/</g, "\\u003c");
 
 /**
  * CSS badge untuk landing page layanan (HTML statis di src/content/lp). Hanya memakai token halaman itu (--navy, --ink,
@@ -50,9 +52,9 @@ export const PSE_CSS_LANDING =
  * dan toast hanya muncul bila salin berhasil.
  */
 export const PSE_BADGE_HTML_LANDING = `<div class="pse-baris"><div class="pse-badge">
-<div><div class="pse-label">Terdaftar PSE</div><div class="pse-pt">${PSE_REGISTRATION.company}</div></div>
-<a class="pse-tautan" href="${PSE_REGISTRATION.searchUrl}" target="_blank" rel="noopener noreferrer" data-pse-kata-kunci="${PSE_REGISTRATION.searchKeyword}" aria-label="${attr(PSE_ARIA_LABEL)}"><img src="/logos/logo-komdigi.png" alt="" width="52" height="36" style="height:36px"><span class="pse-pemisah" aria-hidden="true"></span><img src="/logos/logo-pse-small.png" alt="" width="102" height="28" style="height:28px"></a>
+<div><div class="pse-label">Terdaftar PSE</div><div class="pse-pt">${attr(PSE_REGISTRATION.company)}</div></div>
+<a class="pse-tautan" href="${attr(PSE_REGISTRATION.searchUrl)}" target="_blank" rel="noopener noreferrer" data-pse-kata-kunci="${attr(PSE_REGISTRATION.searchKeyword)}" aria-label="${attr(PSE_ARIA_LABEL)}"><img src="/logos/logo-komdigi.png" alt="" width="52" height="36" loading="lazy" decoding="async" style="height:36px"><span class="pse-pemisah" aria-hidden="true"></span><img src="/logos/logo-pse-small.png" alt="" width="102" height="28" loading="lazy" decoding="async" style="height:28px"></a>
 </div></div>
 <div class="pse-toast" id="pse-toast" role="status" aria-live="polite"></div>
-<script>(function(){var a=document.querySelector("a[data-pse-kata-kunci]"),t=document.getElementById("pse-toast"),h;if(!a||!t)return;a.addEventListener("click",function(){if(!navigator.clipboard)return;navigator.clipboard.writeText(a.getAttribute("data-pse-kata-kunci")).then(function(){var k=document.createElement("div"),j=document.createElement("div"),d=document.createElement("div");k.className="pse-toast-kartu";j.className="pse-toast-judul";d.className="pse-toast-ket";j.textContent=${JSON.stringify(PSE_TOAST_JUDUL)};d.textContent=${JSON.stringify(PSE_TOAST_KETERANGAN)};k.appendChild(j);k.appendChild(d);t.replaceChildren(k);clearTimeout(h);h=setTimeout(function(){t.replaceChildren()},5000)},function(){})})})();</script>
+<script>(function(){var a=document.querySelector("a[data-pse-kata-kunci]"),t=document.getElementById("pse-toast"),h;if(!a||!t)return;a.addEventListener("click",function(){if(!navigator.clipboard)return;navigator.clipboard.writeText(a.getAttribute("data-pse-kata-kunci")).then(function(){var k=document.createElement("div"),j=document.createElement("div"),d=document.createElement("div");k.className="pse-toast-kartu";j.className="pse-toast-judul";d.className="pse-toast-ket";j.textContent=${js(PSE_TOAST_JUDUL)};d.textContent=${js(PSE_TOAST_KETERANGAN)};k.appendChild(j);k.appendChild(d);t.replaceChildren(k);clearTimeout(h);h=setTimeout(function(){t.replaceChildren()},5000)},function(){})})})();</script>
 `;

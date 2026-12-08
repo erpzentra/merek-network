@@ -26,9 +26,15 @@ export async function ambilHtmlLanding(slug: string): Promise<string | null> {
 const RE_PSE_LAMA = /<img class="pse"[^>]*>/g;
 const PENANDA_COPY = '<div class="copy">';
 
-function pasangBadgePse(html: string): string {
-  if ((html.match(RE_PSE_LAMA) ?? []).length !== 1 || html.split(PENANDA_COPY).length !== 2) return html;
-  return html.replace(RE_PSE_LAMA, "").replace(PENANDA_COPY, () => PSE_BADGE_HTML_LANDING + PENANDA_COPY);
+function pasangBadgePse(html: string, slug: string): { html: string; terpasang: boolean } {
+  if ((html.match(RE_PSE_LAMA) ?? []).length !== 1 || html.split(PENANDA_COPY).length !== 2) {
+    console.warn(`[landing] badge PSE tidak dipasang di ${slug}: bentuk footer HTML sumber berubah`);
+    return { html, terpasang: false };
+  }
+  return {
+    html: html.replace(RE_PSE_LAMA, "").replace(PENANDA_COPY, () => PSE_BADGE_HTML_LANDING + PENANDA_COPY),
+    terpasang: true,
+  };
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -36,6 +42,7 @@ const ambil = (html: string, re: RegExp) => (html.match(re)?.[1] ?? "").trim();
 
 export function suntikLanding(html: string, slug: string, host: string): string {
   const brand: Brand = getBrandByHost(host);
+  const badge = pasangBadgePse(html, slug);
   const domain = domainKanonik(host);
   const asal = `https://${domain}`;
   // Teks <title>/<meta description> sudah ada di HTML sumber (tanpa entitas ganda), jadi dipakai ulang untuk og:*.
@@ -61,10 +68,10 @@ export function suntikLanding(html: string, slug: string, host: string): string 
     `<meta property="og:url" content="${esc(asal)}/">`,
     `<meta property="og:image" content="${esc(asal)}/lp-img/${slug}.jpg">`,
     `<meta name="twitter:card" content="summary_large_image">`,
-    `<style>${PSE_CSS_LANDING}</style>`,
+    badge.terpasang ? `<style>${PSE_CSS_LANDING}</style>` : "",
     headAnalitik(brand),
   ].join("");
-  return pasangBadgePse(html)
+  return badge.html
     .replace("</head>", `${head}</head>`)
     .replace("<body>", `<body>${bodyAnalitik(brand)}`);
 }
