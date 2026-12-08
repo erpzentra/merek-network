@@ -1,9 +1,10 @@
 // Landing page layanan Hakio yang disajikan di `/` tiap domain (lihat landing-peta.json dan src/middleware.ts).
 // HTML-nya statis dan mandiri (src/content/lp/*.ts, dibangkitkan scripts/susun-landing.mjs); di sini hanya ditambahkan
-// hal yang bergantung pada domain: canonical, Open Graph, dan tag pelacakan brand.
+// hal yang bergantung pada domain: canonical, Open Graph, dan tag pelacakan brand, plus badge PSE di footer (src/lib/pse.ts).
 import { getBrandByHost, type Brand } from "./brands";
 import { bodyAnalitik, headAnalitik } from "./analitik";
 import { domainKanonik } from "./landing-peta";
+import { PSE_BADGE_HTML_LANDING, PSE_CSS_LANDING } from "./pse";
 
 const MUAT: Record<string, () => Promise<{ default: string }>> = {
   "analisa-potensi-lolos": () => import("@/content/lp/analisa-potensi-lolos"),
@@ -17,6 +18,17 @@ const MUAT: Record<string, () => Promise<{ default: string }>> = {
 export async function ambilHtmlLanding(slug: string): Promise<string | null> {
   const muat = Object.hasOwn(MUAT, slug) ? MUAT[slug] : undefined;
   return muat ? (await muat()).default : null;
+}
+
+// Gambar PSE statis (tak bisa diklik) di kolom merek footer HTML sumber diganti badge PSE yang bisa diklik di baris sendiri,
+// tepat di atas baris copyright. Hanya bila bentuk footer persis seperti yang dikenal (tepat satu gambar lama dan satu baris
+// copyright); bila sumbernya berubah, halaman disajikan apa adanya daripada badge ganda atau salah tempat.
+const RE_PSE_LAMA = /<img class="pse"[^>]*>/g;
+const PENANDA_COPY = '<div class="copy">';
+
+function pasangBadgePse(html: string): string {
+  if ((html.match(RE_PSE_LAMA) ?? []).length !== 1 || html.split(PENANDA_COPY).length !== 2) return html;
+  return html.replace(RE_PSE_LAMA, "").replace(PENANDA_COPY, () => PSE_BADGE_HTML_LANDING + PENANDA_COPY);
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -49,7 +61,10 @@ export function suntikLanding(html: string, slug: string, host: string): string 
     `<meta property="og:url" content="${esc(asal)}/">`,
     `<meta property="og:image" content="${esc(asal)}/lp-img/${slug}.jpg">`,
     `<meta name="twitter:card" content="summary_large_image">`,
+    `<style>${PSE_CSS_LANDING}</style>`,
     headAnalitik(brand),
   ].join("");
-  return html.replace("</head>", `${head}</head>`).replace("<body>", `<body>${bodyAnalitik(brand)}`);
+  return pasangBadgePse(html)
+    .replace("</head>", `${head}</head>`)
+    .replace("<body>", `<body>${bodyAnalitik(brand)}`);
 }

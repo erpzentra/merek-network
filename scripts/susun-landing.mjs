@@ -5,7 +5,8 @@
 // Folder sumber berisi hakio-<slug>.html dan satu gambar per layanan (lihat GAMBAR). Yang diubah dari HTML sumber hanya:
 //   1. tautan footer "Layanan": jalur relatif milik hakio.id diganti alamat domain yang memuat layanan itu (landing-peta.json);
 //   2. satu <img> hero + sedikit CSS (HTML sumber tidak menyediakan tempat gambar);
-// selebihnya persis. Domain, canonical, Open Graph, dan tag pelacakan disuntikkan saat permintaan (src/lib/landing.ts).
+// selebihnya persis. Domain, canonical, Open Graph, tag pelacakan, dan badge PSE footer (menggantikan <img class="pse">)
+// disuntikkan saat permintaan (src/lib/landing.ts).
 // Skrip ini alat sekali jalan (membutuhkan `sharp`, yang ikut terpasang bersama Next); hasilnya dicatat di repo.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
