@@ -2,14 +2,27 @@
 // Isinya SAMA dengan yang dipasang src/app/layout.tsx untuk halaman React; kalau salah satu berubah, ubah keduanya.
 import type { Brand } from "./brands";
 
+/** Semua kontainer GTM milik brand: utama dulu, lalu tambahan, tanpa duplikat. */
+export function daftarGtm(brand: Brand): string[] {
+  const semua = [brand.gtmId, ...(brand.gtmTambahan ?? [])].filter((id): id is string => Boolean(id));
+  return [...new Set(semua)];
+}
+
+/**
+ * Skrip pemuat GTM untuk SEMUA kontainer sekaligus. `gtm.start`/`gtm.js` didorong ke dataLayer SEKALI: tiap kontainer
+ * membacanya dari dataLayer bersama, jadi mendorongnya per kontainer menggandakan peristiwa Page View di semuanya.
+ */
+export function skripGtm(ids: string[]): string {
+  return `(function(w,d,s,l,ids){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0];for(var n=0;n<ids.length;n++){var j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+ids[n]+(l!='dataLayer'?'&l='+l:'');f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer',${JSON.stringify(ids)});`;
+}
+
 /** Potongan untuk disisipkan sebelum </head>. */
 export function headAnalitik(brand: Brand): string {
   const gtagIds = [brand.gtagId, brand.ga4Id].filter((id): id is string => Boolean(id));
   const bagian: string[] = [];
-  if (brand.gtmId) {
-    bagian.push(
-      `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${brand.gtmId}');</script>`,
-    );
+  const gtmIds = daftarGtm(brand);
+  if (gtmIds.length > 0) {
+    bagian.push(`<script>${skripGtm(gtmIds)}</script>`);
   }
   if (gtagIds.length > 0) {
     for (const id of gtagIds) bagian.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>`);
@@ -28,9 +41,9 @@ export function headAnalitik(brand: Brand): string {
 /** Potongan <noscript> untuk disisipkan tepat setelah <body>. */
 export function bodyAnalitik(brand: Brand): string {
   const bagian: string[] = [];
-  if (brand.gtmId) {
+  for (const id of daftarGtm(brand)) {
     bagian.push(
-      `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${brand.gtmId}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`,
+      `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${id}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`,
     );
   }
   if (brand.metaPixelId) {

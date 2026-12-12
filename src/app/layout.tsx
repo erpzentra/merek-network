@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { getBrandById } from "@/lib/brands";
+import { daftarGtm, skripGtm } from "@/lib/analitik";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -30,16 +31,16 @@ export default async function RootLayout({
     (id): id is string => Boolean(id),
   );
   const gtagConversionLabel = brand.gtagConversionLabel;
-  const gtmId = brand.gtmId;
+  const gtmIds = daftarGtm(brand);
   const metaPixelId = brand.metaPixelId;
 
   return (
     <html lang="id">
       <head>
-        {gtmId && (
+        {gtmIds.length > 0 && (
           <script
             dangerouslySetInnerHTML={{
-              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`,
+              __html: skripGtm(gtmIds),
             }}
           />
         )}
@@ -75,16 +76,16 @@ export default async function RootLayout({
         )}
       </head>
       <body>
-        {gtmId && (
-          <noscript>
+        {gtmIds.map((id) => (
+          <noscript key={id}>
             <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+              src={`https://www.googletagmanager.com/ns.html?id=${id}`}
               height="0"
               width="0"
               style={{ display: "none", visibility: "hidden" }}
             />
           </noscript>
-        )}
+        ))}
         {metaPixelId && (
           <noscript>
             {/* eslint-disable-next-line @next/next/no-img-element */}
