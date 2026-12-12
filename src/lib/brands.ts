@@ -16,6 +16,8 @@ export interface Brand {
   gtagConversionLabel?: string;
   ga4Id?: string;
   gtmId?: string;
+  /** Kontainer GTM tambahan di domain yang sama (mis. kontainer Google Analytics terpisah). Dimuat setelah gtmId. */
+  gtmTambahan?: string[];
   metaPixelId?: string;
   schema: {
     name: string;
@@ -135,6 +137,8 @@ export const BRANDS: Record<string, Brand> = {
     accentLight: "#8B5CF6",
     accentRgb: "124,58,237",
     whatsapp: WHATSAPP,
+    gtmId: "GTM-NKGRTJ2T",
+    gtmTambahan: ["GTM-P229FGR4"],
     chips: [
       "Apa itu HKI merek?",
       "Daftar HKI online",
@@ -164,6 +168,8 @@ export const BRANDS: Record<string, Brand> = {
     accentLight: "#06B6D4",
     accentRgb: "8,145,178",
     whatsapp: WHATSAPP,
+    gtmId: "GTM-NXH7N76B",
+    gtmTambahan: ["GTM-MG5XNCQD"],
     chips: [
       "Mulai daftar merek",
       "Syarat daftar merek",
