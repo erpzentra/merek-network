@@ -833,11 +833,11 @@ export default function CekHakiHeroPage({ brand }: { brand: Brand }) {
                     <div className="hk-price-grid">
                       <div className="hk-price-row">
                         <span className="hk-price-label">UMKM / Perorangan</span>
-                        <span className="hk-price-value">Rp 1.299.000<span className="hk-price-unit">/kelas</span></span>
+                        <span className="hk-price-value">Rp 1.499.000<span className="hk-price-unit">/kelas</span></span>
                       </div>
                       <div className="hk-price-row">
                         <span className="hk-price-label">Perusahaan / PT</span>
-                        <span className="hk-price-value">Rp 2.490.000<span className="hk-price-unit">/kelas</span></span>
+                        <span className="hk-price-value">Rp 3.499.000<span className="hk-price-unit">/kelas</span></span>
                       </div>
                     </div>
                     <div className="hk-price-note">

@@ -19,7 +19,7 @@ export default function JsonLd({ brand }: { brand: Brand }) {
         sameAs: ["https://hakio.id"],
         serviceType: "Pendaftaran Merek Dagang HAKI",
         areaServed: "Indonesia",
-        priceRange: "Rp 1.299.000 – Rp 2.490.000",
+        priceRange: "Rp 1.499.000 – Rp 4.999.000",
       },
       {
         "@type": "WebSite",

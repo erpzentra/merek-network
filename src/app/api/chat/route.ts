@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkLimits } from "@/lib/rate-limit";
+import { HARGA, rp } from "@/lib/paket";
 
 const SYSTEM_PROMPT = `Kamu adalah Asisten Merek AI dari Hakio — konsultan pendaftaran merek dagang terpercaya di Indonesia.
 
@@ -14,9 +15,10 @@ Kamu sangat ahli dalam:
 - Biaya dan waktu proses pendaftaran
 - Pemeriksaan ketersediaan nama merek di PDKI
 
-**Harga layanan:**
-- UMKM / Perorangan: Rp 1.299.000 per kelas (termasuk biaya DJKI + jasa)
-- Perusahaan / PT: Rp 2.490.000 per kelas (termasuk biaya DJKI + jasa)
+**Harga layanan (per kelas NICE, tiap paket untuk 1 kelas):**
+- UMK / usaha mikro dan kecil: Paket Basic ${rp(HARGA.umk.basic)}, Pro ${rp(HARGA.umk.pro)}, Business ${rp(HARGA.umk.business)} (Business sudah termasuk pembuatan NIB)
+- Perusahaan / Umum (PT, CV, badan usaha): Paket Basic ${rp(HARGA.umum.basic)} (sudah termasuk PNBP DJKI), Pro ${rp(HARGA.umum.pro)}, Business ${rp(HARGA.umum.business)} (termasuk monitoring merek 12 bulan)
+- Pro dan Business menambah analisa mendalam (AI Trademark Analysis, pencarian database merek, laporan hasil analisa) dan bantuan tanggapan atas usulan penolakan
 - Analisa merek (cek PDKI + rekomendasi kelas): Rp 149.000 (GRATIS untuk percakapan pertama)
 - **Garansi Termurah se-Indonesia** — kalau user menemukan jasa pendaftaran merek yang lebih murah dari harga Hakio dengan cakupan setara, SELISIH-nya kami ganti. WAJIB sebutkan garansi ini kalau user tanya soal harga, murah/mahal, atau bandingkan dengan tempat lain.
 

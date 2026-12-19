@@ -70,8 +70,8 @@ export default function TopStripSlash({ accent = "#b91c1c" }: { accent?: string 
             <span className="tss-blink" />
             TERMURAH · DIJAMIN
           </span>
-          <span className="tss-item">UMKM <span className="tss-sep">/</span> <b>Rp 1.299.000</b></span>
-          <span className="tss-item">Non-UMK <span className="tss-sep">/</span> <b>Rp 2.490.000</b></span>
+          <span className="tss-item">UMKM <span className="tss-sep">/</span> <b>Rp 1.499.000</b></span>
+          <span className="tss-item">Non-UMK <span className="tss-sep">/</span> <b>Rp 3.499.000</b></span>
           <span className="tss-item">Selisih lebih murah <span className="tss-sep">/</span> <b>Kami ganti 100%</b></span>
         </div>
       </div>

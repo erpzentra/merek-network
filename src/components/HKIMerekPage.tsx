@@ -242,12 +242,12 @@ export default function HKIMerekPage({ brand }: { brand: Brand }) {
               <div className="hk-price-pill">
                 <div className="p">
                   <small>UMKM / Perorangan</small>
-                  <strong>Rp 1.299.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
+                  <strong>Rp 1.499.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
                 </div>
                 <div className="div"></div>
                 <div className="p">
                   <small>Perusahaan / PT</small>
-                  <strong>Rp 2.490.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
+                  <strong>Rp 3.499.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
                 </div>
                 <span className="djki">✓ Termasuk DJKI</span>
               </div>

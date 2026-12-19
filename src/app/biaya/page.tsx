@@ -2,42 +2,42 @@ import { headers } from "next/headers";
 import { Metadata } from "next";
 import { getBrandById } from "@/lib/brands";
 import SubPageLayout from "@/components/SubPageLayout";
+import PaketHarga from "@/components/PaketHarga";
+import { VARIANT_BY_BRAND } from "@/lib/variants";
+import { HARGA_MULAI_UMK, HARGA_MULAI_UMUM, rp } from "@/lib/paket";
 
 export const metadata: Metadata = {
   title: "Biaya Pendaftaran Merek Dagang 2026 — Transparan ",
-  description: "Rincian biaya daftar merek dagang di Indonesia: UMKM Rp 1.299.000/kelas, Perusahaan Rp 2.490.000/kelas. Sudah termasuk PNBP resmi DJKI + jasa pengurusan. Garansi termurah.",
+  description: `Rincian biaya daftar merek dagang di Indonesia: mulai ${rp(HARGA_MULAI_UMK)}/kelas (UMK) dan ${rp(HARGA_MULAI_UMUM)}/kelas (Perusahaan / Umum). Pilih Paket Basic, Pro, atau Business. Garansi termurah.`,
   alternates: { canonical: "/biaya" },
 };
 
 export default async function Page() {
   const hdrs = await headers();
   const brand = getBrandById(hdrs.get("x-brand-id") ?? "cekhaki");
+  // Warna yang sama dengan yang dipakai SubPageLayout, supaya toggle dan kartu menyatu dengan halaman.
+  const varian = VARIANT_BY_BRAND[brand.id];
   return (
     <SubPageLayout
       brand={brand}
       activeNav="/biaya"
       eyebrow="Harga Transparan"
       title="Biaya Pendaftaran Merek Dagang Tanpa Biaya Tersembunyi"
-      intro="Semua harga di bawah sudah mencakup Penerimaan Negara Bukan Pajak (PNBP) resmi ke DJKI plus jasa pengurusan tim kami dari awal sampai sertifikat elektronik terbit."
+      intro="Harga di bawah adalah harga paket per kelas. Paket Basic Perusahaan / Umum sudah mencakup Penerimaan Negara Bukan Pajak (PNBP) resmi ke DJKI; isi tiap paket tertulis lengkap di kartunya."
     >
       <h2>Paket per kelas</h2>
-      <div className="sp-card-grid">
-        <div className="sp-card">
-          <div className="sp-card-title">UMKM / Perorangan</div>
-          <div style={{ fontSize: 22, fontWeight: 800, color: "#0f2455", marginBottom: 6 }}>Rp 1.299.000<span style={{ fontSize: 13, color: "#8794AE", fontWeight: 600 }}>/kelas</span></div>
-          <div className="sp-card-desc">Untuk pemilik UMKM yang punya NIB atau Surat Keterangan UMKM. Termasuk PNBP DJKI Rp 500.000/kelas.</div>
-        </div>
-        <div className="sp-card">
-          <div className="sp-card-title">Perusahaan / PT / CV</div>
-          <div style={{ fontSize: 22, fontWeight: 800, color: "#0f2455", marginBottom: 6 }}>Rp 2.490.000<span style={{ fontSize: 13, color: "#8794AE", fontWeight: 600 }}>/kelas</span></div>
-          <div className="sp-card-desc">Untuk badan hukum PT, CV, atau perusahaan non-UMKM. Termasuk PNBP DJKI Rp 1.800.000/kelas.</div>
-        </div>
-      </div>
+      <PaketHarga
+        whatsapp={brand.whatsapp}
+        namaBrand={brand.name}
+        aksen={varian?.accent ?? brand.accent}
+        aksenTerang={varian?.accentDeep ?? brand.accentLight}
+        tema="terang"
+      />
 
       <h2>Yang termasuk dalam harga</h2>
       <ul>
         <li>Analisa awal nama merek + rekomendasi kelas produk/jasa</li>
-        <li>Biaya resmi PNBP DJKI (sesuai tarif berdasarkan jenis pemohon)</li>
+        <li>Biaya resmi PNBP DJKI pada Paket Basic Perusahaan / Umum (tarif resmi: UMK Rp 500.000, umum Rp 2.800.000 per kelas)</li>
         <li>Pengisian formulir permohonan + upload dokumen ke DJKI Online</li>
         <li>Monitoring status permohonan sampai sertifikat terbit</li>
         <li>Konsultasi WhatsApp selama proses berlangsung</li>
@@ -57,7 +57,7 @@ export default async function Page() {
         </div>
         <div className="sp-card">
           <div className="sp-card-title">Via kami</div>
-          <div className="sp-card-desc">Selisih ~Rp 800rb (UMKM) atau ~Rp 700rb (PT) untuk jasa pendampingan penuh + garansi termurah. Cocok untuk pemilik bisnis yang mau fokus jualan.</div>
+          <div className="sp-card-desc">Selisih ~Rp 1 jt (UMK) atau ~Rp 700rb (Perusahaan / Umum) dari tarif resmi DJKI untuk jasa pendampingan penuh + garansi termurah. Cocok untuk pemilik bisnis yang mau fokus jualan.</div>
         </div>
       </div>
     </SubPageLayout>
