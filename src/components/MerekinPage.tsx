@@ -21,7 +21,7 @@ const NAV = [
 ];
 
 const BENEFITS = [
-  { icon: "💸", title: "Harga UMKM Terjangkau", desc: "Mulai dari Rp 1,3jt per kelas — sudah termasuk biaya DJKI." },
+  { icon: "💸", title: "Harga UMKM Terjangkau", desc: "Mulai dari Rp 1,5jt per kelas — sudah termasuk biaya DJKI." },
   { icon: "🗺️", title: "Panduan Step-by-Step", desc: "Bahasa Indonesia yang mudah dipahami pelaku UMKM." },
   { icon: "💬", title: "Chat AI 24/7", desc: "Bisa tanya kapan saja tanpa antre atau jadwal janjian." },
 ];
@@ -234,17 +234,17 @@ export default function MerekinPage({ brand }: { brand: Brand }) {
             <section className="mr-story">
               <img className="mr-mascot-float" src="/variants/orange-umkm-merek/robot.webp" alt="" aria-hidden="true" width="160" height="160" />
               <span className="mr-eyebrow">Merek Kuat, UMKM Maju</span>
-              <h1 className="mr-h1">Daftar Merek UMKM <span className="accent">Termurah</span><br />Mulai Rp 1,3 Juta</h1>
+              <h1 className="mr-h1">Daftar Merek UMKM <span className="accent">Termurah</span><br />Mulai Rp 1,5 Juta</h1>
               <p className="mr-lead">Cek nama, dapatkan analisa, rekomendasi kelas produk/jasa, dan panduan pendaftaran — khusus UMKM Indonesia. Cepat, mudah, murah.</p>
               <div className="mr-price-pill">
                 <div className="p">
                   <small>UMKM / Perorangan</small>
-                  <strong>Rp 1.299.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
+                  <strong>Rp 1.499.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
                 </div>
                 <div className="div"></div>
                 <div className="p">
                   <small>Perusahaan / PT</small>
-                  <strong>Rp 2.490.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
+                  <strong>Rp 3.499.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
                 </div>
                 <span className="djki">✓ Termasuk DJKI</span>
               </div>
@@ -283,7 +283,7 @@ export default function MerekinPage({ brand }: { brand: Brand }) {
           </div>
 
           <div className="mr-stats">
-            <div className="mr-stat"><strong>Rp 1,3jt</strong><span>Paket khusus UMKM per kelas</span></div>
+            <div className="mr-stat"><strong>Rp 1,5jt</strong><span>Paket khusus UMKM per kelas</span></div>
             <div className="mr-stat"><strong>10.000+</strong><span>UMKM telah didampingi</span></div>
             <div className="mr-stat"><strong>3–5 hari</strong><span>Penyiapan dokumen</span></div>
             <div className="mr-stat"><strong>24/7</strong><span>Chat AI siap bantu</span></div>
@@ -297,8 +297,8 @@ export default function MerekinPage({ brand }: { brand: Brand }) {
             <div className="mr-card">
               <div className="mr-mini-title">Paket UMKM</div>
               <div style={{ fontSize: 12, color: ACCENT, fontWeight: 800, letterSpacing: ".04em", marginTop: -4, marginBottom: 12 }}>🏆 TERMURAH KHUSUS UMKM</div>
-              <div className="mr-price"><span>UMKM / Perorangan</span><strong>Rp 1.299.000</strong></div>
-              <div className="mr-price"><span>Perusahaan / PT</span><strong>Rp 2.490.000</strong></div>
+              <div className="mr-price"><span>UMKM / Perorangan</span><strong>Rp 1.499.000</strong></div>
+              <div className="mr-price"><span>Perusahaan / PT</span><strong>Rp 3.499.000</strong></div>
               <div className="mr-price-djki">Sudah termasuk biaya DJKI / PNBP resmi</div>
             </div>
           </div>

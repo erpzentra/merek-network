@@ -278,7 +278,7 @@ export default function DaftarMerekmuPage({ brand }: { brand: Brand }) {
               <div className="dm-eyebrow">DAFTAR MEREK DAGANG · TERMURAH DIJAMIN</div>
               <h1 className="dm-h1">
                 Daftar Merek Dagang<br />
-                <span className="strike">Rp 2.500rb</span><span className="accent">Rp 1.299rb</span>
+                <span className="strike">Rp 1.875rb</span><span className="accent">Rp 1.499rb</span>
               </h1>
               <p className="dm-lead">Semua sudah termasuk biaya DJKI resmi. Chat AI 1 menit, admin verifikasi, langsung bayar dan diajukan. Tanpa datang ke kantor.</p>
               <div className="dm-hero-metrics">
@@ -304,15 +304,15 @@ export default function DaftarMerekmuPage({ brand }: { brand: Brand }) {
               <div className="dm-price-row">
                 <div className="dm-price-label">UMKM / Perorangan</div>
                 <div className="dm-price-value">
-                  <span className="dm-price-crossed">Rp 2.500.000</span>
-                  <span className="dm-price-final">Rp 1.299.000</span>
+                  <span className="dm-price-crossed">Rp 1.875.000</span>
+                  <span className="dm-price-final">Rp 1.499.000</span>
                 </div>
               </div>
               <div className="dm-price-row">
                 <div className="dm-price-label">Perusahaan / PT</div>
                 <div className="dm-price-value">
-                  <span className="dm-price-crossed">Rp 3.950.000</span>
-                  <span className="dm-price-final">Rp 2.490.000</span>
+                  <span className="dm-price-crossed">Rp 4.175.000</span>
+                  <span className="dm-price-final">Rp 3.499.000</span>
                 </div>
               </div>
               <div className="dm-djki">✓ TERMASUK BIAYA DJKI / PNBP RESMI</div>

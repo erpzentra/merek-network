@@ -213,12 +213,12 @@ export default function HakiMerekPage({ brand }: { brand: Brand }) {
               <div className="hm-price-pill">
                 <div className="p">
                   <small>UMKM / Perorangan</small>
-                  <strong>Rp 1.299.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
+                  <strong>Rp 1.499.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
                 </div>
                 <div className="div"></div>
                 <div className="p">
                   <small>Perusahaan / PT</small>
-                  <strong>Rp 2.490.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
+                  <strong>Rp 3.499.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
                 </div>
                 <span className="djki">✓ Termasuk DJKI</span>
               </div>
@@ -265,8 +265,8 @@ export default function HakiMerekPage({ brand }: { brand: Brand }) {
             <div className="hm-card">
               <div className="hm-mini-title">Biaya Pendaftaran Merek</div>
               <div style={{ fontSize: 12, color: ACCENT, fontWeight: 800, letterSpacing: ".04em", marginTop: -4, marginBottom: 12 }}>🏆 TERMURAH — DIJAMIN GANTI SELISIH</div>
-              <div className="hm-price"><span>UMKM / Perorangan</span><strong>Rp 1.299.000</strong></div>
-              <div className="hm-price"><span>Perusahaan / PT</span><strong>Rp 2.490.000</strong></div>
+              <div className="hm-price"><span>UMKM / Perorangan</span><strong>Rp 1.499.000</strong></div>
+              <div className="hm-price"><span>Perusahaan / PT</span><strong>Rp 3.499.000</strong></div>
               <div className="hm-price-djki">Sudah termasuk biaya DJKI / PNBP resmi + jasa pengurusan</div>
             </div>
           </div>

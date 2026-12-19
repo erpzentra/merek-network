@@ -3,6 +3,8 @@ import { Metadata } from "next";
 import { getBrandById } from "@/lib/brands";
 import type { Brand } from "@/lib/brands";
 import { BRANDS } from "@/lib/brands";
+import PaketHarga from "@/components/PaketHarga";
+import { HARGA_MULAI_UMK, HARGA_MULAI_UMUM, rp } from "@/lib/paket";
 
 export async function generateMetadata(): Promise<Metadata> {
   const hdrs = await headers();
@@ -10,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const brand = getBrandById(brandId);
   return {
     title: `Harga Pendaftaran Merek Dagang — ${brand.name}`,
-    description: `Detail biaya pendaftaran merek dagang di ${brand.name}. UMKM Rp 1.299.000 / Perusahaan Rp 2.490.000 per kelas NICE. Termasuk biaya DJKI resmi.`,
+    description: `Detail biaya pendaftaran merek dagang di ${brand.name}. Mulai ${rp(HARGA_MULAI_UMK)} (UMK) / ${rp(HARGA_MULAI_UMUM)} (Perusahaan / Umum) per kelas NICE. Pilih Paket Basic, Pro, atau Business.`,
     robots: { index: true, follow: true },
   };
 }
@@ -79,90 +81,21 @@ export default async function HargaPage() {
               Harga Pendaftaran Merek Dagang
             </h1>
             <p className="text-[#888] text-[.9375rem] leading-[1.7] relative">
-              Transparan, tanpa biaya tersembunyi. Semua paket sudah termasuk biaya resmi DJKI dan pendampingan hingga sertifikat terbit.
+              Transparan, tanpa biaya tersembunyi. Pilih jenis pemohon, lalu bandingkan Paket Basic, Pro, dan Business.
             </p>
           </section>
 
-          {/* Pricing cards */}
-          <section className="px-5 max-w-3xl mx-auto mb-14">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {/* UMKM */}
-              <div className="section-card featured-border rounded-2xl p-7 relative overflow-hidden flex flex-col" style={{ borderColor: accent }}>
-                <div className="featured-badge absolute top-0 right-0 text-[.65rem] font-bold text-white px-3 py-1 rounded-bl-xl tracking-wide uppercase">
-                  Paling Laris
-                </div>
-                <div className="text-[.75rem] font-semibold uppercase tracking-widest mb-2 accent-text">
-                  UMKM / Perorangan
-                </div>
-                <div className="text-[2.5rem] font-extrabold text-[#ececec] leading-none mb-1">
-                  Rp 1.299.000
-                </div>
-                <div className="text-[.8rem] text-[#555] mb-6">per kelas NICE · semua biaya termasuk</div>
-                <ul className="flex flex-col gap-3 mb-7 flex-1">
-                  {[
-                    { item: "Biaya PNBP DJKI resmi", detail: "Sudah termasuk" },
-                    { item: "Pemeriksaan kemiripan nama merek", detail: "Sebelum pendaftaran" },
-                    { item: "Konsultasi kelas NICE", detail: "Rekomendasi AI" },
-                    { item: "Pengajuan e-Filing ke DJKI", detail: "Oleh tim kami" },
-                    { item: "Nomor permohonan resmi", detail: "Dikirim via email" },
-                    { item: "Pendampingan proses DJKI", detail: "Hingga sertifikat terbit" },
-                    { item: "Notifikasi setiap tahap", detail: "Status update" },
-                  ].map(({ item, detail }) => (
-                    <li key={item} className="flex items-start gap-2.5 text-[.875rem]">
-                      <span className="check-icon mt-0.5 flex-shrink-0 font-semibold">✓</span>
-                      <span>
-                        <span className="text-[#ddd]">{item}</span>
-                        <span className="text-[#555] ml-1.5 text-[.8rem]">— {detail}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <a href={waLink} target="_blank" rel="noopener noreferrer" className="block text-center py-3.5 rounded-full text-white text-[.9rem] font-semibold no-underline wa-hover transition-opacity accent-gradient">
-                  Daftar Sekarang
-                </a>
-                <p className="text-center text-[.75rem] text-[#444] mt-3">
-                  Dokumen: KTP / NIB UMKM + logo merek
-                </p>
-              </div>
+          {/* Pricing cards: toggle UMK | Perusahaan / Umum, isi dari src/lib/paket.ts */}
+          <section className="px-5 max-w-6xl mx-auto mb-14">
+            <PaketHarga
+              whatsapp={WHATSAPP}
+              namaBrand={brand.name}
+              aksen={accent}
+              aksenTerang={accentLight}
+              tema="gelap"
+            />
 
-              {/* PT */}
-              <div className="section-card rounded-2xl p-7 flex flex-col">
-                <div className="text-[.75rem] font-semibold uppercase tracking-widest text-[#555] mb-2">
-                  Perusahaan / PT / CV
-                </div>
-                <div className="text-[2.5rem] font-extrabold text-[#ececec] leading-none mb-1">
-                  Rp 2.490.000
-                </div>
-                <div className="text-[.8rem] text-[#555] mb-6">per kelas NICE · semua biaya termasuk</div>
-                <ul className="flex flex-col gap-3 mb-7 flex-1">
-                  {[
-                    { item: "Biaya PNBP DJKI resmi", detail: "Sudah termasuk" },
-                    { item: "Pemeriksaan kemiripan nama merek", detail: "Sebelum pendaftaran" },
-                    { item: "Konsultasi kelas NICE", detail: "Rekomendasi AI" },
-                    { item: "Pengajuan e-Filing ke DJKI", detail: "Atas nama badan hukum" },
-                    { item: "Nomor permohonan resmi", detail: "Dikirim via email" },
-                    { item: "Pendampingan proses DJKI", detail: "Hingga sertifikat terbit" },
-                    { item: "Notifikasi setiap tahap", detail: "Status update" },
-                  ].map(({ item, detail }) => (
-                    <li key={item} className="flex items-start gap-2.5 text-[.875rem]">
-                      <span className="text-[#555] mt-0.5 flex-shrink-0 font-semibold">✓</span>
-                      <span>
-                        <span className="text-[#ddd]">{item}</span>
-                        <span className="text-[#555] ml-1.5 text-[.8rem]">— {detail}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <a href={waLink} target="_blank" rel="noopener noreferrer" className="block text-center py-3.5 rounded-full border border-white/10 text-[#ececec] text-[.9rem] font-semibold no-underline transition-colors hover:bg-white/5">
-                  Konsultasi Dulu
-                </a>
-                <p className="text-center text-[.75rem] text-[#444] mt-3">
-                  Dokumen: Akta perusahaan + KTP direktur + logo
-                </p>
-              </div>
-            </div>
-
-            <div className="section-card rounded-xl p-5 mt-4 flex flex-col sm:flex-row gap-4 items-center">
+            <div className="section-card rounded-xl p-5 mt-8 flex flex-col sm:flex-row gap-4 items-center">
               <div className="flex-1">
                 <div className="text-[.875rem] font-semibold text-[#ececec] mb-0.5">Butuh lebih dari 1 kelas?</div>
                 <p className="text-[.8125rem] text-[#666]">
@@ -176,41 +109,31 @@ export default async function HargaPage() {
             </div>
           </section>
 
-          {/* Breakdown */}
+          {/* Biaya resmi DJKI */}
           <section className="px-5 max-w-3xl mx-auto mb-14">
-            <h2 className="text-[1.25rem] font-bold text-[#ececec] mb-6">Rincian Biaya Resmi DJKI</h2>
+            <h2 className="text-[1.25rem] font-bold text-[#ececec] mb-6">Tarif Resmi DJKI (PNBP)</h2>
             <div className="section-card rounded-2xl overflow-hidden">
               <table className="w-full text-[.875rem]">
                 <thead>
                   <tr className="border-b border-white/6">
-                    <th className="text-left px-5 py-3.5 text-[#555] font-medium">Komponen Biaya</th>
-                    <th className="text-right px-5 py-3.5 text-[#555] font-medium">UMKM</th>
-                    <th className="text-right px-5 py-3.5 text-[#555] font-medium">PT/CV</th>
+                    <th className="text-left px-5 py-3.5 text-[#555] font-medium">Jenis pemohon</th>
+                    <th className="text-right px-5 py-3.5 text-[#555] font-medium">PNBP per kelas</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {[
-                    { label: "Biaya PNBP (resmi DJKI)", umkm: "Rp 500.000", pt: "Rp 1.900.000" },
-                    { label: "Jasa konsultasi & analisis", umkm: "Rp 400.000", pt: "Rp 400.000" },
-                    { label: "Pengajuan e-Filing & dokumen", umkm: "Rp 250.000", pt: "Rp 150.000" },
-                    { label: "Pendampingan hingga sertifikat", umkm: "Rp 149.000", pt: "Rp 40.000" },
-                  ].map((row, i) => (
-                    <tr key={i} className="border-b border-white/4 last:border-b-0">
-                      <td className="px-5 py-3.5 text-[#aaa]">{row.label}</td>
-                      <td className="px-5 py-3.5 text-right text-[#aaa]">{row.umkm}</td>
-                      <td className="px-5 py-3.5 text-right text-[#aaa]">{row.pt}</td>
-                    </tr>
-                  ))}
-                  <tr className="bg-white/[0.02]">
-                    <td className="px-5 py-4 font-semibold text-[#ececec]">Total</td>
-                    <td className="px-5 py-4 text-right font-bold accent-text">Rp 1.299.000</td>
-                    <td className="px-5 py-4 text-right font-bold text-[#ececec]">Rp 2.490.000</td>
+                  <tr className="border-b border-white/4">
+                    <td className="px-5 py-3.5 text-[#aaa]">UMK (usaha mikro dan kecil)</td>
+                    <td className="px-5 py-3.5 text-right text-[#aaa]">Rp 500.000</td>
+                  </tr>
+                  <tr>
+                    <td className="px-5 py-3.5 text-[#aaa]">Perusahaan / Umum (non-UMK)</td>
+                    <td className="px-5 py-3.5 text-right text-[#aaa]">Rp 2.800.000</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p className="text-[.75rem] text-[#444] mt-3">
-              * Biaya PNBP (Penerimaan Negara Bukan Pajak) adalah biaya resmi pemerintah yang berlaku sejak PMK No.46/2021. Sudah termasuk dalam harga yang kami tawarkan.
+              * Tarif PNBP resmi DJKI menurut PP 30/2026 (berlaku sejak 1 Agustus 2026). Paket Basic Perusahaan / Umum sudah termasuk PNBP DJKI sesuai rincian pada kartu paketnya.
             </p>
           </section>
 
@@ -257,7 +180,7 @@ export default async function HargaPage() {
               {[
                 {
                   q: "Apakah ada biaya tambahan di luar harga yang tertera?",
-                  a: "Tidak. Harga yang kami tampilkan sudah final termasuk biaya PNBP DJKI, jasa konsultasi, pengajuan, dan pendampingan. Tidak ada biaya tersembunyi.",
+                  a: "Tidak ada biaya tersembunyi. Harga yang kami tampilkan final sesuai rincian pada kartu paket. Biaya tambahan hanya muncul bila Anda menambah kelas atau jenis barang/jasa di luar ketentuan DJKI.",
                 },
                 {
                   q: "Bagaimana jika permohonan saya ditolak DJKI?",

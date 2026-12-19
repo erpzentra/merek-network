@@ -42,9 +42,9 @@ export function TopStripDark({ accent = "#2f9cff" }: { accent?: string }) {
       <div className="tsd" role="banner">
         <div className="tsd-inner">
           <span className="tsd-badge">🏆 GARANSI TERMURAH SE-INDONESIA</span>
-          <span className="tsd-price">UMKM <b>Rp 1.299.000</b>/kelas</span>
+          <span className="tsd-price">UMKM <b>Rp 1.499.000</b>/kelas</span>
           <span className="tsd-sep">·</span>
-          <span className="tsd-price">Non-UMK <b>Rp 2.490.000</b>/kelas</span>
+          <span className="tsd-price">Non-UMK <b>Rp 3.499.000</b>/kelas</span>
           <span className="tsd-sep">·</span>
           <span>Ada lebih murah? <b>Selisih diganti</b></span>
         </div>
@@ -88,8 +88,8 @@ export function TopStripMarquee({ accent = "#0b8d68" }: { accent?: string }) {
           {[...Array(2)].map((_, dupe) => (
             <div key={dupe} style={{ display: "flex", gap: 44 }}>
               <span className="tsm-item"><span className="tsm-badge">🏆 GARANSI TERMURAH SE-INDONESIA</span></span>
-              <span className="tsm-item"><span className="tsm-dot" /> UMKM cuma <b>Rp 1.299.000</b>/kelas</span>
-              <span className="tsm-item"><span className="tsm-dot" /> Non-UMK <b>Rp 2.490.000</b>/kelas</span>
+              <span className="tsm-item"><span className="tsm-dot" /> UMKM cuma <b>Rp 1.499.000</b>/kelas</span>
+              <span className="tsm-item"><span className="tsm-dot" /> Non-UMK <b>Rp 3.499.000</b>/kelas</span>
               <span className="tsm-item"><span className="tsm-dot" /> Sudah termasuk biaya DJKI resmi</span>
               <span className="tsm-item"><span className="tsm-dot" /> Ada lebih murah? <b>Selisih diganti 100%</b></span>
               <span className="tsm-item"><span className="tsm-dot" /> Konsultasi gratis via WhatsApp</span>
@@ -147,8 +147,8 @@ export function TopStripBubble({ accent = "#7657ff" }: { accent?: string }) {
       <div className="tsb" role="banner">
         <div className="tsb-inner">
           <span className="tsb-bubble hero">🏆 <b>GARANSI TERMURAH</b> se-Indonesia</span>
-          <span className="tsb-bubble">UMKM <b>Rp 1.299.000</b></span>
-          <span className="tsb-bubble">Non-UMK <b>Rp 2.490.000</b></span>
+          <span className="tsb-bubble">UMKM <b>Rp 1.499.000</b></span>
+          <span className="tsb-bubble">Non-UMK <b>Rp 3.499.000</b></span>
           <span className="tsb-bubble">✓ Sudah termasuk DJKI</span>
         </div>
       </div>
@@ -209,8 +209,8 @@ export function TopStripRibbon({ accent = "#ff6a2d" }: { accent?: string }) {
         <div className="tsr-inner">
           <span className="tsr-ribbon">🏆 TERMURAH SE-INDONESIA</span>
           <span className="tsr-info">
-            <span className="tsr-chip">UMKM <b>Rp 1.299rb</b></span>
-            <span className="tsr-chip">Non-UMK <b>Rp 2.490rb</b></span>
+            <span className="tsr-chip">UMKM <b>Rp 1.499rb</b></span>
+            <span className="tsr-chip">Non-UMK <b>Rp 3.499rb</b></span>
             <span>Lebih murah di tempat lain? <b>Selisih diganti!</b></span>
           </span>
         </div>

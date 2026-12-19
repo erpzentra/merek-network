@@ -846,7 +846,7 @@ export default function ChatPage({ brand }: { brand: Brand }) {
               <div className="ap-price-card ap-price-featured">
                 <div className="ap-price-badge">Paling Laris</div>
                 <div className="ap-price-label">UMKM / Perorangan</div>
-                <div className="ap-price-amount">Rp&nbsp;1.299.000</div>
+                <div className="ap-price-amount">Rp&nbsp;1.499.000</div>
                 <div className="ap-price-per">per kelas NICE</div>
                 <ul className="ap-price-list">
                   {[
@@ -876,7 +876,7 @@ export default function ChatPage({ brand }: { brand: Brand }) {
               {/* PT */}
               <div className="ap-price-card">
                 <div className="ap-price-label-muted">Perusahaan / PT / CV</div>
-                <div className="ap-price-amount">Rp&nbsp;2.490.000</div>
+                <div className="ap-price-amount">Rp&nbsp;3.499.000</div>
                 <div className="ap-price-per">per kelas NICE</div>
                 <ul className="ap-price-list">
                   {[

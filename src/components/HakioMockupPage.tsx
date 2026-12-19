@@ -300,12 +300,12 @@ export default function HakioMockupPage({ brand, variant: v }: Props) {
             }}>
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <small style={{ color: "#5a6889", fontSize: 11, fontWeight: 600 }}>UMKM / Perorangan</small>
-                <strong style={{ color: v.accent, fontSize: 16, letterSpacing: "-.01em" }}>Rp 1.299.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
+                <strong style={{ color: v.accent, fontSize: 16, letterSpacing: "-.01em" }}>Rp 1.499.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
               </div>
               <div style={{ width: 1, height: 30, background: `color-mix(in srgb, ${v.accent} 22%, white)` }}></div>
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <small style={{ color: "#5a6889", fontSize: 11, fontWeight: 600 }}>Perusahaan / PT</small>
-                <strong style={{ color: v.accent, fontSize: 16, letterSpacing: "-.01em" }}>Rp 2.490.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
+                <strong style={{ color: v.accent, fontSize: 16, letterSpacing: "-.01em" }}>Rp 3.499.000<span style={{ fontSize: 11, color: "#7a849c", fontWeight: 600, marginLeft: 4 }}>/kelas</span></strong>
               </div>
               <span style={{ color: "#16a34a", fontSize: 11, fontWeight: 800, marginLeft: "auto" }}>✓ Termasuk DJKI</span>
             </div>
@@ -409,8 +409,8 @@ export default function HakioMockupPage({ brand, variant: v }: Props) {
               <div className="hm-eyebrow">🏆 Termurah se-Indonesia</div>
               <h3>{v.pricingHeading}</h3>
               <p>{v.pricingDesc}</p>
-              <div className="hm-price-row"><span>UMKM / Perorangan</span><span>Rp 1.299.000<span style={{fontSize:12,color:"#8794AE",fontWeight:600,marginLeft:4}}>/kelas</span></span></div>
-              <div className="hm-price-row"><span>Perusahaan / PT</span><span>Rp 2.490.000<span style={{fontSize:12,color:"#8794AE",fontWeight:600,marginLeft:4}}>/kelas</span></span></div>
+              <div className="hm-price-row"><span>UMKM / Perorangan</span><span>Rp 1.499.000<span style={{fontSize:12,color:"#8794AE",fontWeight:600,marginLeft:4}}>/kelas</span></span></div>
+              <div className="hm-price-row"><span>Perusahaan / PT</span><span>Rp 3.499.000<span style={{fontSize:12,color:"#8794AE",fontWeight:600,marginLeft:4}}>/kelas</span></span></div>
               <div className="hm-price-note">
                 Sudah termasuk <span className="djki">biaya DJKI / PNBP resmi</span> + jasa pengurusan.
                 <br />🏆 <b>Garansi termurah</b> — kalau ada yang lebih murah dengan cakupan setara, selisih diganti.

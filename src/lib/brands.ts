@@ -59,7 +59,7 @@ export const BRANDS: Record<string, Brand> = {
     schema: {
       name: "HakiMerek — Pendaftaran Merek Dagang HAKI",
       description:
-        "Layanan pendaftaran merek dagang HAKI terpercaya di Indonesia. Harga UMKM Rp 1.299.000 / Perusahaan Rp 2.490.000 per kelas.",
+        "Layanan pendaftaran merek dagang HAKI terpercaya di Indonesia. Harga mulai Rp 1.499.000 (UMKM) / Rp 3.499.000 (Perusahaan) per kelas.",
     },
   },
   "cekhaki.com": {
