@@ -37,6 +37,8 @@ export default async function RootLayout({
   return (
     <html lang="id">
       <head>
+        {/* Atribusi UTM: menambah "Ref: <kode>" ke pesan WhatsApp saat diklik (public/atribusi.js, best-effort). */}
+        <script src="/atribusi.js" defer />
         {gtmIds.length > 0 && (
           <script
             dangerouslySetInnerHTML={{

@@ -73,6 +73,8 @@ export function suntikLanding(html: string, slug: string, host: string): string 
     `<meta name="twitter:card" content="summary_large_image">`,
     badge.terpasang ? `<style>${PSE_CSS_LANDING}</style>` : "",
     headAnalitik(brand),
+    // Atribusi UTM: menambah "Ref: <kode>" ke pesan WhatsApp saat diklik (public/atribusi.js, best-effort).
+    `<script src="/atribusi.js" defer></script>`,
   ].join("");
   return badge.html
     .replace("</head>", `${head}</head>`)
