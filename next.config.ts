@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
           { key: "Access-Control-Allow-Headers", value: "Content-Type" },
         ],
       },
+      { source: '/(.*)', headers: [{ key: 'Strict-Transport-Security', value: 'max-age=31536000' }] },
     ];
   },
 };
