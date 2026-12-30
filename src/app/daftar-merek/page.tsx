@@ -1,13 +1,16 @@
 import { headers } from "next/headers";
 import { Metadata } from "next";
 import { getBrandById } from "@/lib/brands";
+import { metaHalaman } from "@/lib/seo";
 import SubPageLayout from "@/components/SubPageLayout";
 
-export const metadata: Metadata = {
-  title: "Daftar Merek Dagang ke DJKI — Dibantu Tim kami ",
-  description: "Layanan pendaftaran merek dagang di Indonesia. Dari analisa nama, kelas produk/jasa, sampai keluarnya sertifikat elektronik DJKI — semua dibantu tim kami.",
-  alternates: { canonical: "/daftar-merek" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metaHalaman(
+    "/daftar-merek",
+    "Daftar Merek Dagang ke DJKI — Dibantu Tim kami",
+    "Layanan pendaftaran merek dagang di Indonesia. Dari analisa nama, kelas produk/jasa, sampai keluarnya sertifikat elektronik DJKI — semua dibantu tim kami.",
+  );
+}
 
 export default async function Page() {
   const hdrs = await headers();
@@ -59,7 +62,8 @@ export default async function Page() {
       </ol>
 
       <h2>Berapa lama total prosesnya?</h2>
-      <p>Rata-rata 12–18 bulan sejak permohonan diterima sampai sertifikat elektronik keluar. Namun, perlindungan awal Anda sudah aktif <em>sejak</em> tanggal filing — bukan menunggu sertifikat jadi. Artinya, siapa yang duluan mendaftar, dia yang punya hak.</p>
+      <p>Total proses pendaftaran merek rata-rata 12–18 bulan sejak permohonan diterima sampai sertifikat elektronik keluar. Namun, perlindungan awal Anda sudah aktif <em>sejak</em> tanggal filing — bukan menunggu sertifikat jadi. Artinya, siapa yang duluan mendaftar, dia yang punya hak.</p>
+      <p>Sebelum mengajukan, <a href="/cek-merek">cek nama merek Anda</a> lalu lihat <a href="/biaya">rincian biaya pendaftaran merek</a> dan <a href="/harga">perbandingan paket harga</a>.</p>
     </SubPageLayout>
   );
 }

@@ -1,13 +1,16 @@
 import { headers } from "next/headers";
 import { Metadata } from "next";
 import { getBrandById } from "@/lib/brands";
+import { metaHalaman } from "@/lib/seo";
 import SubPageLayout from "@/components/SubPageLayout";
 
-export const metadata: Metadata = {
-  title: "Perpanjangan Merek Dagang 10 Tahun — Cepat & Aman ",
-  description: "Merek dagang berlaku 10 tahun dan perlu diperpanjang sebelum expired. Tim kami bantu proses perpanjangan sampai sertifikat baru keluar dari DJKI.",
-  alternates: { canonical: "/perpanjang" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metaHalaman(
+    "/perpanjang",
+    "Perpanjangan Merek Dagang 10 Tahun — Cepat & Aman",
+    "Merek dagang berlaku 10 tahun dan perlu diperpanjang sebelum expired. Tim kami bantu proses perpanjangan sampai sertifikat baru keluar dari DJKI.",
+  );
+}
 
 export default async function Page() {
   const hdrs = await headers();
@@ -21,7 +24,7 @@ export default async function Page() {
       intro="Sertifikat merek dagang berlaku 10 tahun sejak tanggal permohonan diterima DJKI. Kalau lewat masa grace period tanpa diperpanjang, merek hilang dari daftar — dan siapa saja boleh mendaftar ulang atas namanya."
     >
       <h2>Kapan harus diperpanjang?</h2>
-      <p>Berdasarkan UU Merek No. 20 Tahun 2016, permohonan perpanjangan dapat diajukan mulai <strong>6 bulan sebelum tanggal berakhir</strong>. Ada juga masa <em>grace period</em> 6 bulan setelah tanggal expired — tapi dengan denda tambahan. Idealnya urus minimal 3 bulan sebelum jatuh tempo supaya tidak terburu-buru.</p>
+      <p>Merek harus diperpanjang sebelum masa berlakunya habis. Menurut UU Merek Nomor 20 Tahun 2016, permohonan perpanjangan dapat diajukan mulai <strong>6 bulan sebelum tanggal berakhir</strong>. Ada juga masa <em>grace period</em> 6 bulan setelah tanggal expired — tapi dengan denda tambahan. Idealnya urus minimal 3 bulan sebelum jatuh tempo supaya tidak terburu-buru.</p>
 
       <h2>Yang terjadi kalau lewat grace period</h2>
       <ul>
@@ -54,6 +57,7 @@ export default async function Page() {
 
       <h2>Bisa diperpanjang berkali-kali</h2>
       <p>Tidak ada batas maksimum perpanjangan. Selama Anda mengajukan sebelum grace period habis, merek dagang Anda bisa diperpanjang tanpa batas — masing-masing untuk periode 10 tahun berikutnya. Ini yang bikin merek jadi aset bisnis jangka panjang.</p>
+      <p>Untuk pendaftaran merek baru, lihat <a href="/biaya">rincian biaya</a> dan <a href="/harga">paket harga pendaftaran</a>.</p>
     </SubPageLayout>
   );
 }

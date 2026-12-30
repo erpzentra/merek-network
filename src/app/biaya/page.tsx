@@ -1,22 +1,28 @@
 import { headers } from "next/headers";
 import { Metadata } from "next";
 import { getBrandById } from "@/lib/brands";
+import { skemaPaket } from "@/lib/skema";
+import Skema from "@/components/Skema";
+import { metaHalaman, domainSaatIni } from "@/lib/seo";
 import SubPageLayout from "@/components/SubPageLayout";
 import PaketHarga from "@/components/PaketHarga";
 import { VARIANT_BY_BRAND } from "@/lib/variants";
 import { HARGA_MULAI_UMK, HARGA_MULAI_UMUM, rp } from "@/lib/paket";
 
-export const metadata: Metadata = {
-  title: "Biaya Pendaftaran Merek Dagang 2026 — Transparan ",
-  description: `Rincian biaya daftar merek dagang di Indonesia: mulai ${rp(HARGA_MULAI_UMK)}/kelas (UMK) dan ${rp(HARGA_MULAI_UMUM)}/kelas (Perusahaan / Umum). Pilih Paket Basic, Pro, atau Business. Garansi termurah.`,
-  alternates: { canonical: "/biaya" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metaHalaman(
+    "/biaya",
+    "Biaya Pendaftaran Merek Dagang 2026 — Transparan",
+    `Rincian biaya daftar merek dagang: mulai ${rp(HARGA_MULAI_UMK)}/kelas (UMK) dan ${rp(HARGA_MULAI_UMUM)}/kelas (Perusahaan / Umum). Paket Basic, Pro, atau Business.`,
+  );
+}
 
 export default async function Page() {
   const hdrs = await headers();
   const brand = getBrandById(hdrs.get("x-brand-id") ?? "cekhaki");
   // Warna yang sama dengan yang dipakai SubPageLayout, supaya toggle dan kartu menyatu dengan halaman.
   const varian = VARIANT_BY_BRAND[brand.id];
+  const domain = await domainSaatIni();
   return (
     <SubPageLayout
       brand={brand}
@@ -25,6 +31,7 @@ export default async function Page() {
       title="Biaya Pendaftaran Merek Dagang Tanpa Biaya Tersembunyi"
       intro="Harga di bawah adalah harga paket per kelas. Paket Basic Perusahaan / Umum sudah mencakup Penerimaan Negara Bukan Pajak (PNBP) resmi ke DJKI; isi tiap paket tertulis lengkap di kartunya."
     >
+      <Skema data={skemaPaket(domain, "/biaya")} />
       <h2>Paket per kelas</h2>
       <PaketHarga
         whatsapp={brand.whatsapp}

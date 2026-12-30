@@ -199,6 +199,7 @@ export const BRANDS: Record<string, Brand> = {
     accentLight: "#D5A34A",
     accentRgb: "15,30,60",
     whatsapp: WHATSAPP,
+    ga4Id: "G-9SLJ2ZPTRX",
     chips: [
       "Cek nama merek saya",
       "Analisa kemiripan merek",

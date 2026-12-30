@@ -3,6 +3,8 @@
 import { useState, type ReactNode } from "react";
 import type { Brand } from "@/lib/brands";
 import { VARIANT_BY_BRAND } from "@/lib/variants";
+import { skemaRemah, skemaSitus } from "@/lib/skema";
+import Skema from "@/components/Skema";
 
 export interface PageBreadcrumb {
   label: string;
@@ -179,6 +181,9 @@ export default function SubPageLayout({ brand, activeNav, title, eyebrow, intro,
         }
       `}</style>
 
+      <Skema data={skemaRemah(`${brand.id}.com`, breadcrumb?.label ?? title, activeNav)} />
+      {(activeNav === "/kontak" || activeNav === "/tentang") && <Skema data={skemaSitus(`${brand.id}.com`)} />}
+
       <div className="sp-page">
         <div className="sp-app">
           <nav className="sp-navbar" role="navigation" aria-label="Navigasi utama">
@@ -238,8 +243,10 @@ export default function SubPageLayout({ brand, activeNav, title, eyebrow, intro,
           <a href="/daftar-merek">Daftar Merek</a><span className="sep">·</span>
           <a href="/kelas-produk-jasa">Kelas Produk/Jasa</a><span className="sep">·</span>
           <a href="/biaya">Biaya</a><span className="sep">·</span>
+          <a href="/harga">Paket Harga</a><span className="sep">·</span>
           <a href="/perpanjang">Perpanjang</a><span className="sep">·</span>
           <a href="/blog">Blog</a><span className="sep">·</span>
+          <a href="/tentang">Tentang</a><span className="sep">·</span>
           <a href="/kontak">Kontak</a>
           <div style={{ marginTop: 14, fontSize: 12, color: "#7c85a5", lineHeight: 1.65, maxWidth: 720, margin: "14px auto 0" }}>
             <strong style={{ color: "#5a6889" }}>{brandName}</strong> dikelola oleh <strong style={{ color: "#5a6889" }}>PT Sellora Optima Teknologi</strong>

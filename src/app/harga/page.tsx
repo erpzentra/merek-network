@@ -3,6 +3,9 @@ import { Metadata } from "next";
 import { getBrandById } from "@/lib/brands";
 import type { Brand } from "@/lib/brands";
 import { BRANDS } from "@/lib/brands";
+import { metaHalaman, domainSaatIni } from "@/lib/seo";
+import { skemaPaket } from "@/lib/skema";
+import Skema from "@/components/Skema";
 import PaketHarga from "@/components/PaketHarga";
 import { HARGA_MULAI_UMK, HARGA_MULAI_UMUM, rp } from "@/lib/paket";
 
@@ -10,11 +13,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const hdrs = await headers();
   const brandId = hdrs.get("x-brand-id") ?? "hakimerek";
   const brand = getBrandById(brandId);
-  return {
-    title: `Harga Pendaftaran Merek Dagang — ${brand.name}`,
-    description: `Detail biaya pendaftaran merek dagang di ${brand.name}. Mulai ${rp(HARGA_MULAI_UMK)} (UMK) / ${rp(HARGA_MULAI_UMUM)} (Perusahaan / Umum) per kelas NICE. Pilih Paket Basic, Pro, atau Business.`,
-    robots: { index: true, follow: true },
-  };
+  return metaHalaman(
+    "/harga",
+    `Harga Pendaftaran Merek Dagang — ${brand.name}`,
+    `Biaya pendaftaran merek dagang di ${brand.name}: mulai ${rp(HARGA_MULAI_UMK)} (UMK) / ${rp(HARGA_MULAI_UMUM)} (Perusahaan) per kelas. Paket Basic, Pro, Business.`,
+  );
 }
 
 const WHATSAPP = "6285148416800";
@@ -35,6 +38,7 @@ export default async function HargaPage() {
   const brandId = hdrs.get("x-brand-id") ?? "hakimerek";
   const brand = getBrandById(brandId);
   const waLink = waText(brand);
+  const domain = await domainSaatIni();
 
   const accent = brand.accent;
   const accentLight = brand.accentLight;
@@ -71,6 +75,7 @@ export default async function HargaPage() {
         </nav>
 
         <main className="pt-13 pb-20">
+          <Skema data={skemaPaket(domain, "/harga")} />
           {/* Hero */}
           <section className="px-5 pt-14 pb-10 text-center max-w-2xl mx-auto">
             <div
@@ -87,6 +92,7 @@ export default async function HargaPage() {
 
           {/* Pricing cards: toggle UMK | Perusahaan / Umum, isi dari src/lib/paket.ts */}
           <section className="px-5 max-w-6xl mx-auto mb-14">
+            <h2 className="sr-only">Pilihan paket pendaftaran merek</h2>
             <PaketHarga
               whatsapp={WHATSAPP}
               namaBrand={brand.name}
@@ -206,7 +212,7 @@ export default async function HargaPage() {
           {/* CTA */}
           <section className="px-5 max-w-xl mx-auto text-center">
             <div className="section-card rounded-2xl p-8">
-              <h2 className="text-[1.25rem] font-bold text-[#ececec] mb-2">Siap Lindungi Merekmu?</h2>
+              <h2 className="text-[1.25rem] font-bold text-[#ececec] mb-2">Lindungi Merekmu Sekarang</h2>
               <p className="text-[#666] text-[.875rem] mb-6 leading-[1.6]">
                 Konsultasikan dulu via WhatsApp atau coba tanya AI konsultan kami secara gratis.
               </p>
@@ -234,6 +240,11 @@ export default async function HargaPage() {
                 Hakio.id
               </a>
             </div>
+            <p className="text-[.75rem] text-[#777] mb-3">
+              {[["Cek Merek", "/cek-merek"], ["Daftar Merek", "/daftar-merek"], ["Kelas Produk/Jasa", "/kelas-produk-jasa"], ["Biaya", "/biaya"], ["Perpanjang", "/perpanjang"], ["Blog", "/blog"], ["Tentang", "/tentang"], ["Kontak", "/kontak"]].map(([label, href]) => (
+                <a key={href} href={href} className="inline-block mx-2 text-[#777] no-underline hover:text-[#999]">{label}</a>
+              ))}
+            </p>
             <p className="text-[.75rem] text-[#333]">
               &copy; {new Date().getFullYear()} {brand.name} · Layanan pendaftaran merek dagang di Indonesia
             </p>

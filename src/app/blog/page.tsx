@@ -1,13 +1,16 @@
 import { headers } from "next/headers";
 import { Metadata } from "next";
 import { getBrandById } from "@/lib/brands";
+import { metaHalaman } from "@/lib/seo";
 import SubPageLayout from "@/components/SubPageLayout";
 
-export const metadata: Metadata = {
-  title: "Blog Kami — Panduan Merek Dagang Indonesia",
-  description: "Artikel dan panduan seputar pendaftaran merek dagang, kelas produk/jasa, biaya DJKI, dan tips melindungi brand di Indonesia.",
-  alternates: { canonical: "/blog" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metaHalaman(
+    "/blog",
+    "Blog Kami — Panduan Merek Dagang Indonesia",
+    "Artikel dan panduan seputar pendaftaran merek dagang, kelas produk/jasa, biaya DJKI, dan tips melindungi brand di Indonesia.",
+  );
+}
 
 export default async function Page() {
   const hdrs = await headers();

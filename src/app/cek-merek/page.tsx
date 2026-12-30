@@ -1,14 +1,17 @@
 import { headers } from "next/headers";
 import { Metadata } from "next";
 import { getBrandById } from "@/lib/brands";
+import { metaHalaman } from "@/lib/seo";
 import SubPageLayout from "@/components/SubPageLayout";
 import CekMerekSearch from "@/components/CekMerekSearch";
 
-export const metadata: Metadata = {
-  title: "Cek Nama Merek Dagang Gratis — Instan via AI ",
-  description: "Periksa ketersediaan nama merek dagang Anda sebelum daftar ke DJKI. AI kami bantu cek kemiripan di database PDKI plus rekomendasi kelas produk/jasa — semua gratis.",
-  alternates: { canonical: "/cek-merek" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metaHalaman(
+    "/cek-merek",
+    "Cek Nama Merek Dagang Gratis — Instan via AI",
+    "Cek ketersediaan nama merek dagang sebelum daftar ke DJKI. AI bantu cek kemiripan di database PDKI dan rekomendasi kelas produk/jasa, gratis.",
+  );
+}
 
 export default async function Page() {
   const hdrs = await headers();
@@ -24,7 +27,7 @@ export default async function Page() {
     >
 
       <h2>Kenapa harus dicek dulu?</h2>
-      <p>Merek yang sudah dipakai (baik terdaftar maupun dalam masa pengumuman) berhak menolak permohonan baru yang dianggap serupa. Ini bukan sekadar tulisan yang sama persis — pemeriksa DJKI juga mempertimbangkan cara pengucapan, tampilan visual, dan makna kata. Pengecekan awal menghemat waktu berbulan-bulan dan biaya yang bisa hangus.</p>
+      <p>Nama merek perlu dicek dulu karena merek yang sudah dipakai (baik terdaftar maupun dalam masa pengumuman) berhak menolak permohonan baru yang dianggap serupa. Ini bukan sekadar tulisan yang sama persis — pemeriksa DJKI juga mempertimbangkan cara pengucapan, tampilan visual, dan makna kata. Pengecekan awal menghemat waktu berbulan-bulan dan biaya yang bisa hangus.</p>
 
       <div className="sp-card-grid">
         <div className="sp-card">

@@ -14,6 +14,7 @@ const HALAMAN = [
   "/biaya",
   "/blog",
   "/kontak",
+  "/tentang",
 ];
 
 // Sitemap per host: situs ini melayani beberapa domain, tiap domain memuat URL-nya sendiri.

@@ -1,13 +1,16 @@
 import { headers } from "next/headers";
 import { Metadata } from "next";
 import { getBrandById } from "@/lib/brands";
+import { metaHalaman } from "@/lib/seo";
 import SubPageLayout from "@/components/SubPageLayout";
 
-export const metadata: Metadata = {
-  title: "Kelas Produk/Jasa Merek Dagang — 45 Kelas NICE ",
-  description: "Panduan memilih kelas produk/jasa yang tepat untuk pendaftaran merek dagang di Indonesia. Salah kelas = merek tidak terlindungi di bisnis Anda.",
-  alternates: { canonical: "/kelas-produk-jasa" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metaHalaman(
+    "/kelas-produk-jasa",
+    "Kelas Produk/Jasa Merek Dagang — 45 Kelas NICE",
+    "Panduan memilih kelas produk/jasa yang tepat untuk pendaftaran merek dagang di Indonesia. Salah kelas = merek tidak terlindungi di bisnis Anda.",
+  );
+}
 
 export default async function Page() {
   const hdrs = await headers();
@@ -21,7 +24,7 @@ export default async function Page() {
       intro="Merek dagang di Indonesia dilindungi berdasarkan kelas produk atau jasanya, bukan sekadar nama. Salah pilih kelas berarti merek Anda bebas dipakai kompetitor di bidang lain. Halaman ini bantu Anda mengerti dasarnya."
     >
       <h2>Apa itu kelas produk/jasa?</h2>
-      <p>Sistem klasifikasi ini dikenal internasional sebagai <strong>NICE Classification</strong>, dibuat oleh WIPO dan diadopsi Indonesia. Ada 45 kelas total: <strong>kelas 1–34 untuk barang</strong> dan <strong>kelas 35–45 untuk jasa</strong>. Merek Anda hanya terlindungi di kelas yang Anda daftarkan — bukan otomatis untuk semua bidang.</p>
+      <p>Kelas produk/jasa adalah pengelompokan barang dan jasa yang menentukan cakupan perlindungan merek. Sistem klasifikasi ini dikenal internasional sebagai <strong>NICE Classification</strong>, dibuat oleh WIPO dan diadopsi Indonesia. Ada 45 kelas total: <strong>kelas 1–34 untuk barang</strong> dan <strong>kelas 35–45 untuk jasa</strong>. Merek Anda hanya terlindungi di kelas yang Anda daftarkan — bukan otomatis untuk semua bidang.</p>
 
       <h2>Kelompok besar barang (kelas 1–34)</h2>
       <div className="sp-card-grid">
@@ -43,7 +46,7 @@ export default async function Page() {
       </div>
 
       <h2>Bagaimana kalau bisnis saya mencakup banyak kategori?</h2>
-      <p>Anda bisa daftar merek yang sama di beberapa kelas sekaligus — misalnya restoran yang juga jual kaos merchandise: kelas 43 (restoran) + kelas 25 (pakaian). Biaya dihitung <em>per kelas</em>. Tim kami akan bantu identifikasi kelas mana saja yang layak diambil supaya perlindungan maksimal tanpa buang biaya di kelas yang tidak relevan.</p>
+      <p>Kalau bisnis Anda mencakup banyak kategori, merek yang sama bisa didaftarkan di beberapa kelas sekaligus — misalnya restoran yang juga jual kaos merchandise: kelas 43 (restoran) + kelas 25 (pakaian). Biaya dihitung <em>per kelas</em>. Tim kami akan bantu identifikasi kelas mana saja yang layak diambil supaya perlindungan maksimal tanpa buang biaya di kelas yang tidak relevan. Rincian per kelas ada di <a href="/biaya">halaman biaya</a> dan <a href="/harga">paket harga</a>.</p>
 
       <h2>Contoh cepat</h2>
       <ul>

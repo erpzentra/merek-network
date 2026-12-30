@@ -1,13 +1,16 @@
 import { headers } from "next/headers";
 import { Metadata } from "next";
 import { getBrandById } from "@/lib/brands";
+import { metaHalaman } from "@/lib/seo";
 import SubPageLayout from "@/components/SubPageLayout";
 
-export const metadata: Metadata = {
-  title: "Kontak Kami — WhatsApp, Email, Alamat Kantor Jakarta",
-  description: "Hubungi tim kami untuk konsultasi pendaftaran merek dagang. WhatsApp 0851-4841-6800, email info@hakio.id, kantor Jakarta Selatan.",
-  alternates: { canonical: "/kontak" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metaHalaman(
+    "/kontak",
+    "Kontak Kami — WhatsApp, Email, Alamat Kantor Jakarta",
+    "Hubungi tim kami untuk konsultasi pendaftaran merek dagang. WhatsApp 0851-4841-6800, email info@hakio.id, kantor Jakarta Selatan.",
+  );
+}
 
 export default async function Page() {
   const hdrs = await headers();
